@@ -95,10 +95,10 @@ export default function QueuePage() {
     <div className="min-h-screen bg-white pt-20">
       {/* Header */}
       <div className="bg-gradient-to-br from-blue-50 to-teal-50 border-b border-blue-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">AI-Powered</span>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-800 mt-2 mb-3">Intelligent Queue</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-800 mt-2 mb-3">Intelligent Queue</h1>
             <p className="text-slate-500 text-base max-w-xl">Know exactly when it's your turn. Our AI tracks the queue in real-time and predicts your wait with high accuracy.</p>
           </motion.div>
         </div>
@@ -157,7 +157,7 @@ export default function QueuePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
-                className="bg-white rounded-3xl border border-slate-100 shadow-sm p-8"
+                className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 sm:p-8"
               >
                 <div className="flex justify-between items-start mb-6">
                   <div>
@@ -271,7 +271,7 @@ export default function QueuePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-gradient-to-r from-teal-500 to-blue-600 rounded-2xl p-6 flex items-center justify-between"
+              className="bg-gradient-to-r from-teal-500 to-blue-600 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:justify-between"
             >
               <div>
                 <div className="text-white font-bold text-sm mb-1">Get notified before your turn</div>

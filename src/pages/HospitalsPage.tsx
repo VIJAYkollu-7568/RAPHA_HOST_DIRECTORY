@@ -24,10 +24,10 @@ export default function HospitalsPage() {
     <div className="min-h-screen bg-white pt-20">
       {/* Header */}
       <div className="bg-gradient-to-br from-teal-50 to-blue-50 border-b border-teal-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <span className="text-xs font-bold text-teal-600 uppercase tracking-widest">Discover</span>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-800 mt-2 mb-3">Top Hospitals</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-800 mt-2 mb-3">Top Hospitals</h1>
             <p className="text-slate-500 text-base max-w-xl">Find and compare the best hospitals near you, with verified ratings and real-time availability.</p>
           </motion.div>
 

@@ -71,10 +71,10 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-white pt-20">
       {/* Header */}
       <div className="bg-gradient-to-br from-teal-50 via-blue-50 to-violet-50 border-b border-teal-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-xs font-bold text-teal-600 uppercase tracking-widest">What We Offer</span>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-800 mt-2 mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-800 mt-2 mb-4">
               Everything you need for{' '}
               <span className="gradient-text">better health</span>
             </h1>

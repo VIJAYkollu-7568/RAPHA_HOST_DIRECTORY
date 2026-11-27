@@ -81,10 +81,10 @@ export default function BookingPage() {
     <div className="min-h-screen bg-white pt-20">
       {/* Header */}
       <div className="bg-gradient-to-br from-teal-50 to-blue-50 border-b border-teal-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-xs font-bold text-teal-600 uppercase tracking-widest">Quick & Easy</span>
-            <h1 className="text-4xl md:text-5xl font-black text-slate-800 mt-2 mb-3">Book Appointment</h1>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-800 mt-2 mb-3">Book Appointment</h1>
             <p className="text-slate-500">Complete your booking in a few simple steps.</p>
           </motion.div>
 
@@ -247,7 +247,7 @@ export default function BookingPage() {
           {step === 2 && (
             <motion.div key="step2" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
               <h2 className="text-xl font-black text-slate-800 mb-6">Patient Information</h2>
-              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-8 space-y-5 mb-8">
+              <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 sm:p-8 space-y-5 mb-8">
                 {[
                   { key: 'name', label: 'Full Name', placeholder: 'John Doe', type: 'text' },
                   { key: 'phone', label: 'Phone Number', placeholder: '+91 98765 43210', type: 'tel' },
@@ -293,7 +293,7 @@ export default function BookingPage() {
           {step === 3 && (
             <motion.div key="step3" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
               <h2 className="text-xl font-black text-slate-800 mb-6">Review & Confirm</h2>
-              <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-3xl border border-teal-100 p-8 mb-6">
+              <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-3xl border border-teal-100 p-5 sm:p-8 mb-6">
                 {doctor && (
                   <div className="flex gap-4 items-center mb-6 pb-6 border-b border-teal-100">
                     <img src={doctor.image} alt={doctor.name} className="w-16 h-16 rounded-2xl object-cover" />
