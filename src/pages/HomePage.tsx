@@ -16,7 +16,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-end overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
 
         {/* Your uploaded video */}
         <div className="absolute inset-0 z-0">
@@ -29,67 +29,146 @@ export default function HomePage() {
           >
             <source src={bgVideo} type="video/mp4" />
           </video>
-          {/* gradient so bottom text stays readable */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/50 to-white/10" />
+          {/* gradient — darker so white text reads clearly over video */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/50" />
         </div>
 
-        {/* text — bottom centre */}
+        {/* text + journey chart — perfectly centred */}
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 text-center px-4 pb-10 max-w-xl mx-auto w-full"
+          className="relative z-10 text-center px-4 max-w-4xl mx-auto w-full"
         >
+          {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 bg-teal-50 border border-teal-200
-                       text-teal-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-3"
+            className="inline-flex items-center gap-1.5 bg-white/90 border border-teal-200
+                       text-teal-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-4"
           >
             <Zap size={11} className="text-teal-500" />
             AI-Powered Healthcare Platform
           </motion.div>
 
+          {/* Slogan */}
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-2xl sm:text-3xl font-black text-slate-800 leading-tight tracking-tight mb-2"
+            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white drop-shadow-lg leading-tight tracking-tight mb-3"
           >
             Your Health,{' '}
             <span className="gradient-text">Your Time,</span>{' '}
             Your Care.
           </motion.h1>
 
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5 max-w-sm mx-auto"
+            className="text-sm text-white/90 drop-shadow leading-relaxed mb-6 max-w-md mx-auto"
           >
             Book a doctor in seconds, track your queue live, and walk out healthy — all in under 10 minutes.
           </motion.p>
 
+          {/* CTA buttons */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-2.5"
+            className="flex flex-wrap items-center justify-center gap-2.5 mb-10"
           >
             <Link to="/doctors">
               <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                 className="px-5 py-2.5 bg-gradient-to-r from-teal-500 to-blue-600 text-white
-                           font-bold rounded-xl shadow-md shadow-teal-200 text-xs flex items-center gap-1.5">
+                           font-bold rounded-xl shadow-lg text-xs flex items-center gap-1.5">
                 Find a Doctor <ChevronRight size={13} />
               </motion.button>
             </Link>
             <Link to="/hospitals">
               <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                className="px-5 py-2.5 bg-white text-slate-700 font-bold rounded-xl
-                           border border-slate-200 shadow-sm text-xs flex items-center gap-1.5
-                           hover:border-teal-300 hover:text-teal-600 transition-colors">
+                className="px-5 py-2.5 bg-white/95 text-slate-700 font-bold rounded-xl
+                           shadow-lg text-xs flex items-center gap-1.5
+                           hover:bg-white transition-colors">
                 Explore Hospitals <ChevronRight size={13} />
               </motion.button>
             </Link>
+          </motion.div>
+
+          {/* ── Journey Steps Chart ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+            className="bg-white/15 backdrop-blur-md rounded-2xl border border-white/30 p-4 shadow-xl"
+          >
+            <div className="flex items-center justify-center gap-0">
+              {[
+                { icon: '📱', label: 'Book\nAppointment',  color: 'from-teal-400 to-teal-500',   time: 'Step 1' },
+                { icon: '🚗', label: 'Travel\nTracking',   color: 'from-blue-400 to-blue-500',   time: 'Step 2' },
+                { icon: '🏥', label: 'Hospital\nArrived',  color: 'from-violet-400 to-violet-500', time: 'Step 3' },
+                { icon: '👨‍⚕️', label: 'Doctor\nConsult',   color: 'from-orange-400 to-orange-500', time: 'Step 4' },
+                { icon: '✅', label: 'Done in\n10 Minutes', color: 'from-emerald-400 to-emerald-500', time: 'Step 5' },
+              ].map((step, i) => (
+                <div key={i} className="flex items-center">
+                  {/* Step card */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6 + i * 0.1, type: 'spring', stiffness: 200 }}
+                    className="flex flex-col items-center gap-1.5 w-20 sm:w-24"
+                  >
+                    {/* Icon circle */}
+                    <div className={`w-11 h-11 rounded-full bg-gradient-to-br ${step.color}
+                                    flex items-center justify-center shadow-lg text-lg
+                                    ring-2 ring-white/60`}>
+                      {step.icon}
+                    </div>
+                    {/* Step number */}
+                    <span className="text-[9px] font-bold text-white/70 uppercase tracking-widest">
+                      {step.time}
+                    </span>
+                    {/* Label */}
+                    <div className="text-center">
+                      {step.label.split('\n').map((line, j) => (
+                        <p key={j} className="text-[10px] font-bold text-white leading-tight">{line}</p>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  {/* Arrow connector */}
+                  {i < 4 && (
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ delay: 0.7 + i * 0.1, duration: 0.3 }}
+                      className="flex items-center mx-1"
+                    >
+                      <div className="h-px w-6 sm:w-8 bg-white/40" />
+                      <svg width="8" height="10" viewBox="0 0 8 10" className="text-white/60 shrink-0">
+                        <path d="M1 1l6 4-6 4" stroke="currentColor" strokeWidth="1.5"
+                          fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </motion.div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Timer bar */}
+            <div className="mt-4 flex items-center gap-3">
+              <span className="text-[10px] text-white/70 font-semibold whitespace-nowrap">Total time</span>
+              <div className="flex-1 h-2 bg-white/20 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-teal-400 via-blue-400 to-emerald-400"
+                  initial={{ width: '0%' }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: 2.5, delay: 1.0, ease: 'easeOut' }}
+                />
+              </div>
+              <span className="text-[10px] font-black text-emerald-300 whitespace-nowrap">~10 min ✓</span>
+            </div>
           </motion.div>
         </motion.div>
       </section>
