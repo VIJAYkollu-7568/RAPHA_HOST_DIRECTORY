@@ -4,7 +4,6 @@ import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import HospitalCard from '../components/HospitalCard';
 import DoctorCard from '../components/DoctorCard';
-import HeroVideo from '../components/HeroVideo';
 import { hospitals, doctors, specialties, testimonials } from '../data/mockData';
 
 export default function HomePage() {
@@ -18,12 +17,28 @@ export default function HomePage() {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-screen flex flex-col items-center justify-end overflow-hidden">
 
-        {/* Canvas animated video background */}
+        {/* Real hospital & doctor video — Coverr CDN, no API key needed */}
         <div className="absolute inset-0 z-0">
-          <HeroVideo />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            poster="https://images.unsplash.com/photo-1584467735867-4297ae2ebcee?w=1600&q=80"
+          >
+            {/* Doctor consulting patient */}
+            <source src="https://cdn.coverr.co/videos/coverr-doctor-and-patient-consultation-9061/1080p.mp4" type="video/mp4" />
+            {/* Doctor examining patient */}
+            <source src="https://cdn.coverr.co/videos/coverr-doctor-examining-a-patient-7836/1080p.mp4" type="video/mp4" />
+            {/* Medical examination */}
+            <source src="https://cdn.coverr.co/videos/coverr-medical-examination-4172/1080p.mp4" type="video/mp4" />
+            {/* Doctors in hospital corridor */}
+            <source src="https://cdn.coverr.co/videos/coverr-doctors-in-hospital-corridor-5125/1080p.mp4" type="video/mp4" />
+          </video>
+          {/* gradient so bottom text stays readable */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/55 to-white/10" />
         </div>
-        {/* bottom fade for text readability */}
-        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-white via-white/70 to-transparent z-10 pointer-events-none" />
 
         {/* text — bottom centre */}
         <motion.div
